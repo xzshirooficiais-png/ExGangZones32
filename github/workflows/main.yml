@@ -10,21 +10,27 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
 
-      - name: Set up NDK
+    steps:
+      # Step 1: Clone the repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Android NDK (r25b is the most stable for GTA SA 32-bit mods)
+      - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
         with:
           ndk-version: r25b
 
-      - name: Build with ndk-build
+      # Step 3: Run ndk-build inside the jni folder
+      - name: Compile 32-bit .so
         run: |
           cd jni
           ndk-build
 
-      - name: Upload ExGangZones32 Artifact
+      # Step 4: Upload the compiled 32-bit libExGangZones32.so as a zip download
+      - name: Upload ExGangZones32 Library
         uses: actions/upload-artifact@v4
         with:
-          name: ExGangZones32
+          name: ExGangZones32-armv7a
           path: libs/armeabi-v7a/libExGangZones32.so
