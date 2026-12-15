@@ -1,0 +1,30 @@
+name: Build ExGangZones32
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25b
+
+      - name: Build with ndk-build
+        run: |
+          cd jni
+          ndk-build
+
+      - name: Upload ExGangZones32 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExGangZones32
+          path: libs/armeabi-v7a/libExGangZones32.so
